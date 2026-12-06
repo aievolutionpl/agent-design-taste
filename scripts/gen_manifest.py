@@ -186,6 +186,27 @@ STYLES = {
 STYLE_FILES = ["README.md", "tokens.css", "tokens.json", "tokens.tailwind.css", "prompts.md", "example.html"]
 
 
+def palette_for(path: str) -> dict:
+    """Light-theme swatches + display face, read from the style's generated
+    tokens.json (itself generated from tokens.css, the source of truth).
+    Used by the live gallery (docs/index.html) to paint previews before the
+    example page loads."""
+    tj = os.path.join(ROOT, path, "tokens.json")
+    if not os.path.exists(tj):
+        return {}
+    with open(tj, encoding="utf-8") as f:
+        light = json.load(f).get("light", {})
+    c = light.get("colors", {})
+    display = light.get("fonts", {}).get("display", "")
+    return {
+        "bg": c.get("bg"),
+        "surface": c.get("surface") or c.get("bg"),
+        "text": c.get("text"),
+        "accent": c.get("accent") or c.get("primary"),
+        "display": display.split(",")[0].strip().strip("'\"") or None,
+    }
+
+
 def build_index():
     entries = []
     for slug, (name, identity, aliases, density, rec, support, incompat, vetoed, scoring) in STYLES.items():
@@ -215,6 +236,7 @@ def build_index():
             "incompatibleWith": list(incompat),
             "vetoedBy": list(vetoed),
             "scoring": scoring,
+            "palette": palette_for(path),
         })
     entries.sort(key=lambda e: e["id"])
     return {
