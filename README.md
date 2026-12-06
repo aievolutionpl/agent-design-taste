@@ -160,7 +160,8 @@ Correct answer: `AGENT-BOOTSTRAP.md`, and **1440 / 768 / 390**.
 5. **Preserve brand constraints.** Style tokens are defaults for greenfield
    work, not permission to repaint someone's product.
 6. Choose **one** dominant style via
-   [`DECISION-MATRIX.md`](DECISION-MATRIX.md). State why the runner-up loses.
+   [`DECISION-MATRIX.md`](DECISION-MATRIX.md) — `python3 scripts/route.py
+   <signals>` does the arithmetic. State why the runner-up loses.
 7. **Load only what you need.** One style DNA is ~2.7k tokens. All seventeen are
    ~46k — and sixteen rejected styles in context make your output *worse*.
 8. Build from tokens. Every value resolves to one.
@@ -169,6 +170,7 @@ Correct answer: `AGENT-BOOTSTRAP.md`, and **1440 / 768 / 390**.
    fails on mobile overflow.
 10. **Score** with [`evaluation/DESIGN-TASTE-SCORE.md`](evaluation/DESIGN-TASTE-SCORE.md).
 11. **Remove slop** with [`ANTI-SLOP.md`](ANTI-SLOP.md). Zero 🔴 BLOCKERS.
+    `python3 scripts/slop_lint.py <page.html>` does the mechanical part.
 12. **Iterate**, then deliver.
 
 Machine-readable routing, no prose parsing required:
@@ -388,6 +390,7 @@ prompts/
 adapters/                  copy-paste files for each coding agent
 scripts/                   gen_tokens · gen_manifest · validate · install
                            check_contrast · screenshot · render_assets
+                           route · slop_lint
 assets/src/                HTML sources of the rendered graphics (workflow, routing chart, social preview)
 design-taste.manifest.json machine-readable repository manifest
 ```
@@ -421,6 +424,8 @@ Seventeen is noise with a brief buried in it.**
 ```bash
 python3 scripts/validate.py          # full structural check — what CI runs
 python3 scripts/check_contrast.py    # WCAG AA on every style palette
+python3 scripts/route.py density:high audience:technical   # brief → ranked styles
+python3 scripts/slop_lint.py page.html  # static anti-slop audit (default: all examples)
 python3 scripts/validate.py --budget # measured context cost per file
 python3 scripts/gen_tokens.py        # regenerate tokens.json + tokens.tailwind.css
 python3 scripts/gen_manifest.py      # regenerate styles/index.json + manifest

@@ -132,7 +132,7 @@ Universal severity levels (BLOCKER / STRONG / MINOR): `ANTI-SLOP.md`.
 
 One dominant + at most one supporting style. The supporting style owns exactly one layer — typography, one section type, or micro-motion — never structure.
 
-- **Works with:** Glassmorphism (02) — glass on one tile · Neo-Brutalism (05) — hard borders on a modular grid · Liquid Glass (03) — fluid surfaces in fixed containers
+- **Works with:** Glassmorphism (02) — glass on one tile · Neo-Brutalism (05) — hard borders on a modular grid · Liquid Glass (03) — fluid surfaces in fixed containers · Minimalism (01) — restrained color inside every tile
 - **Avoid pairing with:** Anti-Grid (06) — a grid and an anti-grid cannot both own structure · Editorial (11) — tiles fragment the reading flow
 
 Full rules: `STYLE-COMBINATIONS.md`.

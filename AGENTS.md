@@ -46,6 +46,7 @@ component-patterns/ layout-patterns/ design-tokens/   cross-style foundations
 evaluation/          score, rendered verification, mode routing, taste loop
 adapters/            copy-paste instruction files for each coding agent
 scripts/             gen_tokens.py · gen_manifest.py · validate.py · install.sh
+                     route.py (brief → style) · slop_lint.py (static anti-slop)
 ```
 
 ### Rules for changes

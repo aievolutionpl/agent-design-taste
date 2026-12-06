@@ -48,7 +48,7 @@ This is where most bad AI style choices die.
 | Condition | Vetoed styles | Why |
 |---|---|---|
 | S4 = **critical** (money/health/legal) | Y2K (13) · Maximalism (12) · Neumorphism (07) · Anti-Grid (06) | Visual instability reads as institutional instability |
-| S5 = **elevated** | Neumorphism (07) · Glassmorphism (02) as dominant · Maximalism (12) | Soft-shadow and translucent surfaces cannot reliably hold 3:1 non-text contrast |
+| S5 = **elevated** | Neumorphism (07) · Glassmorphism (02) as dominant · Maximalism (12) · Anti-Grid (06) · Kinetic Type (15) | Soft-shadow and translucent surfaces cannot reliably hold 3:1 non-text contrast; broken reading order and moving type fail cognitive and vestibular needs |
 | S1 = **high** or S7 = **dense-relational** | Neumorphism (07) · Claymorphism (08) · Anti-Grid (06) · Kinetic Type (15) · Organic (17) *(S7 only)* | Each pays a legibility tax per element; density multiplies it |
 | S2 = **child/family** | Neo-Brutalism (05) · Anti-Grid (06) · Skeuomorphism (09) · Terminal (16) | Aggressive, complex or exclusionary surfaces, wrong affordances for the audience |
 | S8 = **mobile-first** | 3D/Spatial (14) as dominant · Anti-Grid (06) | Both depend on viewport area and pointer precision |
@@ -162,7 +162,7 @@ shortcut through Part 3, not a replacement for the veto gates.
 | Product type | Audience | Personality | Density | Dominant | Supporting | Avoid |
 |---|---|---|---|---|---|---|
 | B2B SaaS | managers, teams | trustworthy, clear | medium | Minimalism (01) | Swiss (10) | Maximalism, Y2K |
-| Dev tool / AI platform | developers | technical, fast, precise | medium-high | Swiss (10) | subtle Brutalism (06) | Claymorphism, pastel gradients |
+| Dev tool / AI platform | developers | technical, fast, precise | medium-high | Swiss (10) | Bento (04) | Claymorphism, pastel gradients |
 | Fintech / banking | professionals | secure, precise | medium-high | Minimalism (01) | Swiss (10) | Neo-Brutalism, Y2K |
 | E-commerce (mass) | everyone | friendly, clear | high | Bento Grid (04) | Minimalism (01) | Anti-Grid, Skeuomorphism |
 | Luxury / fashion | high-income | exclusive, refined | low | Editorial (11) | Minimalism (01) | Neon anything, gradients |
@@ -174,7 +174,7 @@ shortcut through Part 3, not a replacement for the veto gates.
 | Web3 / immersive | early adopters | futuristic | medium | 3D/Spatial (14) | Glassmorphism (02) | Editorial serif |
 | Music / events / gaming | fans | loud, nostalgic | high | Y2K (13) | Maximalism (12) | Minimalism |
 | Health / wellness | broad public | calm, human | low-medium | Minimalism (01) | Claymorphism (08) | Neon, harsh contrast |
-| Restaurant / local biz | locals | appetizing, warm | medium | Editorial (11) | Neo-Brutalism (05) | 3D spatial, dark SaaS |
+| Restaurant / local biz | locals | appetizing, warm | medium | Editorial (11) | Swiss (10) | 3D spatial, dark SaaS |
 | Corporate / enterprise | executives | serious, stable | high | Swiss (10) | Minimalism (01) | Y2K, Maximalism |
 | Developer docs | developers | clear, scannable | high | Swiss (10) | Minimalism (01) | Glass, 3D, Kinetic |
 | Data / analytics product | analysts | precise, dense | high | Swiss (10) | Bento (04) | Clay, Neumorphism, Y2K |
@@ -209,24 +209,32 @@ Personality     technical / fast / precise
 Density         medium-high (S1) · dense-relational (S7)
 Trust           medium · A11y: standard · Device: desktop-first · Session: task
 
-Vetoes applied  none triggered
+Vetoes applied  density:high → Anti-Grid (06) · Neumorphism (07) · Claymorphism (08)
+                · Kinetic Type (15);  dense-relational → Organic (17)
 
 Scores          Swiss (10)        +3 density-high +3 precise +3 dense-relational
-                                  +2 technical +2 competence          = 13
-                Minimalism (01)   +2 professional +1 medium-density   =  3
-                Bento (04)        +3 density-high +2 precise          =  5
-                Claymorphism (08) −3 technical −3 density-high        = −6
+                                  +2 technical +2 competence             = 13
+                Terminal (16)     +3 technical +2 competence +2 dense-relational
+                                  +1 precise +1 density-high +1 desktop  = 10
+                Skeuomorphism (09) +3 dense-relational +2 desktop +2 competence = 7
+                Bento (04)        +3 density-high +2 precise             =  5
 
 Dominant        Swiss / International (10)
-Supporting      Neo-Brutalism (05) — owns display type weight only
+Supporting      Minimalism (01) — owns color restraint only: one accent, no tints
+Why not Terminal  the page sells to evaluators who skim, not to users at a
+                prompt; dark-native mono would make the comparison table the
+                hardest thing on the page to read
 Why not Bento   modular tiles imply feature parity; this product has one hero
                 capability and a long tail, which a numbered list expresses better
-Why not Clay    friendly softness contradicts an audience that buys on precision
 
 Typography      Archivo (display) + Inter (UI) + JetBrains Mono (code, labels)
 Layout          Product Screenshot Hero → Numbered Feature List → Comparison Table
 Visual          real product UI, terminal frames, technical diagrams
 Avoid           pastel gradients, clay characters, excessive glass, fake stats
 ```
+
+`python3 scripts/route.py` computes Parts 2, 3 and the ranking from
+`styles/index.json` — the example above is its output for this brief. It does
+not write the "Why not" lines; that judgment is still yours.
 
 A brief you cannot defend against its runner-up is a brief you did not write.

@@ -11,6 +11,7 @@ measurably better, and bad if it only makes the documentation longer.**
 ```bash
 python3 scripts/validate.py          # structure, links, generated files
 python3 scripts/check_contrast.py    # WCAG AA on every style palette
+python3 scripts/slop_lint.py         # static anti-slop audit of all 17 examples
 node    scripts/screenshot.mjs       # render all 17 examples, catch overflow
 node    scripts/render_assets.mjs    # rebuild the rendered graphics from assets/src/
 ```

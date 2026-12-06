@@ -128,6 +128,8 @@
     "screenshot": "scripts/screenshot.mjs",
     "renderAssets": "scripts/render_assets.mjs",
     "checkContrast": "scripts/check_contrast.py",
+    "route": "scripts/route.py",
+    "slopLint": "scripts/slop_lint.py",
     "install": "scripts/install.sh"
   },
   "styleCount": 17,

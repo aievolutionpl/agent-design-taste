@@ -30,6 +30,7 @@ If the skill is installed, `/agent-design-taste` loads the full workflow.
    before claiming it works. If you cannot render, say so explicitly.
 6. Audit with `evaluation/DESIGN-TASTE-SCORE.md` (≥75) and `ANTI-SLOP.md`
    (zero 🔴 BLOCKERS) before delivering.
+   `python3 agent-design-taste/scripts/slop_lint.py <page.html>` catches the mechanical part first.
 
 ### Never
 

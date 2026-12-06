@@ -80,14 +80,15 @@ If a project already has a design system, run **ANALYZE → MAP → ADAPT** from
 
 ## Step 2 — Choose style
 
-Score candidates in `DECISION-MATRIX.md`. Output the reasoning, not just the
-answer:
+Score candidates in `DECISION-MATRIX.md` — or let `python3 scripts/route.py
+<signals>` apply the vetoes and add up the cards for you. Output the reasoning,
+not just the answer:
 
 ```
-Chosen: Swiss / International (10) — score 14
-Runner-up: Minimalism (01) — 11. Rejected: reads calm, the brand needs precision.
-Rejected: Claymorphism (08) — −6. Friendly tone contradicts a technical audience.
-Supporting: Brutalism (06), owning display type only.
+Chosen: Swiss / International (10) — score 13
+Runner-up: Terminal (16) — 10. Rejected: evaluators skim; dark mono buries the table.
+Vetoed: Claymorphism (08) — density:high. Never scored.
+Supporting: Minimalism (01), owning color restraint only.
 ```
 
 "Why not the others" is half the deliverable. A style you cannot argue against
@@ -145,6 +146,12 @@ categories and re-score. Any hard blocker fails the design regardless of score.
 
 `ANTI-SLOP.md`, top to bottom. **BLOCKER** hits must be zero.
 **STRONG SMELL** hits must be fixed or explicitly justified in one line.
+
+Start with `python3 scripts/slop_lint.py <page.html>`: it catches the
+mechanical part (placeholder copy, missing reduced-motion and focus styles,
+framework violet, gradient text, generic copy, emoji icons…) and asks you to
+verify every statistic. Then do the rest by hand — it cannot judge honesty,
+hierarchy or whether the page could belong to another product.
 
 ## Step 10 — Polish
 

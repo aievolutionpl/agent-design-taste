@@ -15,6 +15,9 @@ file is the shared table; `styles/index.json` carries the same data as
 | Swiss (10) | Minimalism (01) | Swiss grid + minimalist restraint on color | B2B SaaS, corporate |
 | Editorial (11) | Brutalism (06) | Magazine typography + raw oversized headlines | Culture magazine, agency |
 | Bento (04) | Glassmorphism (02) | Bento layout + glass on ONE highlighted tile | Dev tools, dashboards |
+| Bento (04) | Minimalism (01) | Bento layout + minimalist color restraint inside every tile | Mass e-commerce, marketplaces |
+| Editorial (11) | Minimalism (01) | Magazine pacing + minimalist restraint on color and ornament | Luxury, fashion |
+| Editorial (11) | Swiss (10) | Editorial voice on a strict grid for menus, listings and indexes | Restaurants, media |
 | Y2K (13) | Maximalism (12) | Chrome + layered maximal decoration | Music, streetwear drops |
 | Spatial 3D (14) | Minimalism (01) | 3D centerpiece + minimalist everything else | Product launch pages |
 | Minimalism (01) | Kinetic Typography (15) | Clean layout, kinetic hero headline only | Portfolio, startup landing |

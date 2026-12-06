@@ -27,6 +27,7 @@ UNDERSTAND → CHOOSE STYLE → TYPOGRAPHY → LAYOUT → TOKENS
 4. Build from tokens. Every color, space, radius and duration resolves to one.
 5. Render at **1440 / 768 / 390** and look at it. Code review is not visual review.
 6. Audit with `evaluation/DESIGN-TASTE-SCORE.md` and `ANTI-SLOP.md`.
+   `python3 agent-design-taste/scripts/slop_lint.py <page.html>` catches the mechanical part first.
 
 ### Precedence — what wins when sources disagree
 
