@@ -134,7 +134,7 @@ Universal severity levels (BLOCKER / STRONG / MINOR): `ANTI-SLOP.md`.
 
 One dominant + at most one supporting style. The supporting style owns exactly one layer — typography, one section type, or micro-motion — never structure.
 
-- **Works with:** Brutalism (06) — magazine typography with raw oversized headlines · Swiss (10) — editorial pacing on a strict grid
+- **Works with:** Brutalism (06) — magazine typography with raw oversized headlines · Swiss (10) — editorial pacing on a strict grid · Minimalism (01) — restraint on color and ornament for luxury
 - **Avoid pairing with:** Glassmorphism (02) — literary reading flow dies behind blur · Bento (04) — tiles chop the reading rhythm
 
 Full rules: `STYLE-COMBINATIONS.md`.

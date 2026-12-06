@@ -266,7 +266,8 @@
       "supportingStyles": [
         "02",
         "05",
-        "03"
+        "03",
+        "01"
       ],
       "incompatibleWith": [
         "06",
@@ -378,6 +379,7 @@
         "trust:critical",
         "a11y:elevated",
         "density:high",
+        "complexity:dense-relational",
         "audience:child-family",
         "device:mobile-first"
       ],
@@ -646,7 +648,8 @@
       ],
       "supportingStyles": [
         "06",
-        "10"
+        "10",
+        "01"
       ],
       "incompatibleWith": [
         "02",

@@ -37,6 +37,16 @@ jobs:
       - name: Token contrast (WCAG AA on every style palette)
         run: python3 scripts/check_contrast.py
 
+      - name: Anti-slop lint (zero blockers on every example page)
+        run: python3 scripts/slop_lint.py
+
+      - name: Routing smoke test (DECISION-MATRIX Part 6 brief → Swiss)
+        run: |
+          python3 scripts/route.py density:high complexity:dense-relational \
+            audience:technical personality:precise device:desktop-first \
+            session:task emotion:competence --json \
+            | python3 -c "import json,sys; r=json.load(sys.stdin); assert r['dominant']=='10', r['dominant']"
+
       - name: Context budget
         run: python3 scripts/validate.py --budget
 

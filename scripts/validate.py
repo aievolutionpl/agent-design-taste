@@ -17,6 +17,9 @@ Checks:
   9.  every path named in the manifest resolves
   10. every example.html parses and has no unbalanced tags
   11. no stale `375px` mobile-viewport references
+  12. DECISION-MATRIX.md agrees with styles/index.json: veto table, scoring
+      cards, every named supporting style, and the Part 6 worked example
+      (recomputed with scripts/route.py)
 """
 from __future__ import annotations
 
@@ -83,7 +86,7 @@ REQUIRED_DOCS = [
     "adapters/windsurf/agent-design-taste.md",
     "adapters/copilot/copilot-instructions.md",
     "scripts/gen_tokens.py", "scripts/gen_manifest.py", "scripts/install.sh",
-    "scripts/check_contrast.py",
+    "scripts/check_contrast.py", "scripts/route.py", "scripts/slop_lint.py",
     "scripts/screenshot.mjs", "scripts/render_assets.mjs", ".github/workflows/validate.yml", ".gitignore",
 ]
 
@@ -293,6 +296,99 @@ def c11_no_stale_viewport():
                       warn=True)
 
 
+# ── 12 · the prose decision matrix and the machine index must agree ────────
+
+# Prose shorthand used on the scoring cards → index.json signal.
+CARD_ALIASES = {
+    "S5 elevated": "a11y:elevated", "S7 dense-relational": "complexity:dense-relational",
+    "S7 layered": "complexity:layered", "mobile-first": "device:mobile-first",
+    "desktop-first": "device:desktop-first", "mixed device": "device:mixed",
+    "audience:child/family": "audience:child-family",
+    "personality:calm/premium": "personality:premium",
+}
+VETO_CONDITIONS = {
+    "S4 = **critical**": ["trust:critical"],
+    "S5 = **elevated**": ["a11y:elevated"],
+    "S1 = **high** or S7 = **dense-relational**": ["density:high", "complexity:dense-relational"],
+    "S2 = **child/family**": ["audience:child-family"],
+    "S8 = **mobile-first**": ["device:mobile-first"],
+    "S9 = **dwell**": ["session:dwell"],
+}
+# DECISION-MATRIX.md Part 6 — the brief its worked example is computed from.
+PART6_BRIEF = ["density:high", "complexity:dense-relational", "audience:technical",
+               "personality:precise", "device:desktop-first", "session:task",
+               "emotion:competence"]
+
+
+def _part(text: str, start: str, end: str) -> str:
+    return text.split(start, 1)[1].split(end, 1)[0] if start in text else ""
+
+
+def c12_matrix_matches_index(index):
+    dm = "DECISION-MATRIX.md"
+    text = open(dm, encoding="utf-8").read()
+    styles = {s["id"]: s for s in index["styles"]}
+
+    # Part 2 — every veto row names exactly the styles the index vetoes for it.
+    for line in _part(text, "## Part 2", "## Part 3").splitlines():
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if len(cells) < 2 or cells[0] not in VETO_CONDITIONS:
+            continue
+        sigs = VETO_CONDITIONS[cells[0]]
+        doc_ids = set(re.findall(r"\((\d\d)\)", cells[1]))
+        idx_ids = {i for i, s in styles.items() if any(v in s["vetoedBy"] for v in sigs)}
+        check(doc_ids == idx_ids,
+              f"{dm} Part 2 '{cells[0]}' vetoes {sorted(doc_ids)}, "
+              f"styles/index.json vetoes {sorted(idx_ids)}")
+
+    # Part 3 — each scoring card equals that style's `scoring` object.
+    for block in re.split(r"\n(?=\*\*\d\d · )", _part(text, "## Part 3", "## Part 4"))[1:]:
+        sid = block[2:4]
+        card = {}
+        for weight, sig in re.findall(r"`([+−-]\d)`\s+([^`·\n]+?)(?=\s*(?:·|\n|$))", block):
+            sig = re.sub(r"\s*[*(].*", "", sig.strip()).strip()
+            card[CARD_ALIASES.get(sig, sig)] = int(weight.replace("−", "-"))
+        check(sid in styles and card == styles[sid]["scoring"],
+              f"{dm} Part 3 card {sid} does not match styles/index.json scoring "
+              f"(card {card}, index {styles.get(sid, {}).get('scoring')})")
+
+    # Every 'dominant + supporting' pair we print must be allowed by the index.
+    def pair_ok(where: str, dom: str, sup: str):
+        check(sup in styles.get(dom, {}).get("supportingStyles", []),
+              f"{where}: supporting ({sup}) is not in supportingStyles of ({dom}) — "
+              f"add it to scripts/gen_manifest.py and the style's § 19, or change the pair")
+
+    for line in _part(text, "## Part 4", "## Part 5").splitlines():
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if len(cells) == 7:
+            d, s_ = re.findall(r"\((\d\d)\)", cells[4]), re.findall(r"\((\d\d)\)", cells[5])
+            if d and s_:
+                pair_ok(f"{dm} Part 4 '{cells[0]}'", d[0], s_[0])
+    sc = "STYLE-COMBINATIONS.md"
+    for line in _part(open(sc, encoding="utf-8").read(), "## Safe pairings", "## Dangerous").splitlines():
+        ids = re.findall(r"\((\d\d)\)", line)
+        if line.startswith("|") and len(ids) >= 2:
+            pair_ok(f"{sc} '{line.split('|')[1].strip()} + {line.split('|')[2].strip()}'", ids[0], ids[1])
+
+    # Part 6 — the worked example's numbers are what route.py computes.
+    part6 = _part(text, "## Part 6", "A brief you cannot defend")
+    sys.path.insert(0, os.path.join(ROOT, "scripts"))
+    import route  # noqa: E402
+    result = route.route(index, PART6_BRIEF)
+    scores = {r["id"]: r["score"] for r in result["ranking"]}
+    vetoed = {v["id"] for v in result["vetoed"]}
+    for sid, total in re.findall(r"\((\d\d)\)[^=\n]*(?:\n[^=\n(]*)?=\s*(−?-?\d+)", part6):
+        check(sid not in vetoed, f"{dm} Part 6 scores ({sid}), which this brief vetoes")
+        check(scores.get(sid) == int(total.replace("−", "-")),
+              f"{dm} Part 6 says ({sid}) = {total}, route.py computes {scores.get(sid)}")
+    dom = re.search(r"^Dominant\s+.*\((\d\d)\)", part6, re.M)
+    check(bool(dom) and dom.group(1) == result.get("dominant"),
+          f"{dm} Part 6 dominant does not match route.py ({result.get('dominant')})")
+    sup = re.search(r"^Supporting\s+.*?\((\d\d)\)", part6, re.M)
+    if dom and sup:
+        pair_ok(f"{dm} Part 6", dom.group(1), sup.group(1))
+
+
 def budget():
     print(f"{'file':<52}{'~tokens':>9}")
     print("-" * 61)
@@ -351,6 +447,7 @@ def main() -> int:
     c9_manifest_paths(manifest)
     c10_examples_parse()
     c11_no_stale_viewport()
+    c12_matrix_matches_index(index)
 
     check(manifest["skillVersion"] in open("SKILL.md", encoding="utf-8").read(),
           "SKILL.md frontmatter version does not match manifest skillVersion")

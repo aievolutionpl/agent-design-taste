@@ -14,11 +14,13 @@
 2.  MODE        pick LIGHT / STANDARD / FULL   → docs/CONTEXT-PROFILES.md
 3.  UNDERSTAND  product · audience · personality · density · action · emotion
 4.  CHOOSE      1 dominant style (+ max 1 supporting) → DECISION-MATRIX.md
+                (scripts/route.py <signals> applies vetoes + scores for you)
 5.  LOAD        only styles/<chosen>/README.md + tokens.css   (never all 17)
 6.  TOKENS      resolve conflicts via PRECEDENCE  → docs/PRECEDENCE.md
 7.  BUILD       constraint-first: tokens, grid, type scale, component specs
 8.  RENDER      real browser at 1440 / 768 / 390 → evaluation/RENDERED-VERIFICATION.md
 9.  AUDIT       score + anti-slop → evaluation/DESIGN-TASTE-SCORE.md · ANTI-SLOP.md
+                (scripts/slop_lint.py does the mechanical part first)
 10. FIX         repair the two weakest areas, render again, then deliver
 ```
 

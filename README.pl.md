@@ -170,8 +170,9 @@ kanoniczne viewporty?"* Poprawna odpowiedź: `AGENT-BOOTSTRAP.md` oraz
 5. **Zachowaj ograniczenia marki.** Tokeny stylów to domyślne wartości dla
    nowych projektów, a nie zgoda na przemalowanie cudzego produktu.
 6. Wybierz **jeden** styl dominujący przez
-   [`DECISION-MATRIX.md`](DECISION-MATRIX.md). Powiedz, dlaczego drugi w
-   kolejności przegrywa.
+   [`DECISION-MATRIX.md`](DECISION-MATRIX.md) — `python3 scripts/route.py
+   <sygnały>` liczy punkty za ciebie. Powiedz, dlaczego drugi w kolejności
+   przegrywa.
 7. **Ładuj tylko to, czego potrzebujesz.** Jedno DNA stylu to ~2,7 tys. tokenów.
    Wszystkie siedemnaście to ~46 tys. — a szesnaście odrzuconych stylów w
    kontekście *pogarsza* twój wynik.
@@ -181,6 +182,7 @@ kanoniczne viewporty?"* Poprawna odpowiedź: `AGENT-BOOTSTRAP.md` oraz
    i kończy błędem przy przewijaniu poziomym na mobile.
 10. **Oceń** przez [`evaluation/DESIGN-TASTE-SCORE.md`](evaluation/DESIGN-TASTE-SCORE.md).
 11. **Usuń slop** przez [`ANTI-SLOP.md`](ANTI-SLOP.md). Zero 🔴 BLOCKERÓW.
+    `python3 scripts/slop_lint.py <strona.html>` robi część mechaniczną.
 12. **Iteruj**, dopiero potem oddaj.
 
 Routing maszynowy, bez parsowania prozy:
@@ -402,6 +404,7 @@ prompts/
 adapters/                  pliki do skopiowania dla każdego agenta
 scripts/                   gen_tokens · gen_manifest · validate · install
                            check_contrast · screenshot · render_assets
+                           route · slop_lint
 assets/src/                źródła HTML grafik renderowanych (workflow, wykres routingu, social preview)
 design-taste.manifest.json manifest repozytorium czytelny maszynowo
 ```
@@ -435,6 +438,8 @@ szum z briefem gdzieś w środku.**
 ```bash
 python3 scripts/validate.py          # pełna kontrola strukturalna — to samo co CI
 python3 scripts/check_contrast.py    # WCAG AA dla palety każdego stylu
+python3 scripts/route.py density:high audience:technical   # brief → ranking stylów
+python3 scripts/slop_lint.py strona.html  # statyczny audyt anti-slop (domyślnie: wszystkie przykłady)
 python3 scripts/validate.py --budget # zmierzony koszt kontekstu per plik
 python3 scripts/gen_tokens.py        # regeneruje tokens.json + tokens.tailwind.css
 python3 scripts/gen_manifest.py      # regeneruje styles/index.json + manifest

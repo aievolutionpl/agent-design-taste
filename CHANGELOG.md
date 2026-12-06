@@ -10,6 +10,47 @@ relying on.
 
 ## [Unreleased]
 
+### Added
+- `scripts/route.py` — the decision matrix, executable. Give it the brief as
+  `key:value` signals; it applies the Part 2 vetoes, adds up the Part 3 cards
+  from `styles/index.json`, ranks the survivors with a per-signal breakdown,
+  lists the supporting styles the winner allows, flags ties (Part 5) and
+  reports a brief that vetoes every style as a contradiction instead of
+  picking a survivor. `--json` for agents, `--signals` for the vocabulary.
+- `scripts/slop_lint.py` — a static linter for the mechanically detectable part
+  of `ANTI-SLOP.md` (placeholder copy, no reduced-motion fallback, no visible
+  focus style, missing alt / accessible names, framework violet, purple
+  gradients, gradient text, uniform radius, pills, generic copy, emoji icons,
+  slow transitions, infinite loops, scroll-jacking). It prints the ANTI-SLOP
+  audit format, exits 1 on any BLOCKER, and returns statistics as VERIFY
+  because it cannot know whether a number is real. STRONG/MINOR hits can be
+  justified in the page with `<!-- slop-lint: justify "<rule>" — <reason> -->`;
+  BLOCKERs cannot.
+- `validate.py` check 12: `DECISION-MATRIX.md` must agree with
+  `styles/index.json` — veto table, all 17 scoring cards, every named
+  dominant + supporting pair (fast path, Part 6, `STYLE-COMBINATIONS.md`), and
+  the Part 6 worked example, which is recomputed with `route.py`.
+- CI runs the linter on all 17 example pages and a routing smoke test.
+
+### Fixed
+- The decision matrix and the routing index disagreed. Part 2 did not list
+  Anti-Grid (06) and Kinetic Type (15) under `a11y:elevated`, which the index
+  already vetoed; the index did not veto Anti-Grid (06) for
+  `complexity:dense-relational`, which Part 2 already did.
+- The Part 6 worked example scored Claymorphism although its own brief vetoes
+  it, gave Minimalism `+2 professional` for a technical audience, and paired
+  Swiss with Neo-Brutalism, which Swiss does not list as a supporting style.
+  It now shows the real computed result (Swiss 13, Terminal 10). `SKILL.md`
+  step 2 had the same invented numbers (14 / 11 / −6) and is corrected too.
+- Five fast-path pairings used a supporting style the dominant does not allow.
+  Dev tool and Restaurant rows now use allowed pairs (Bento, Swiss);
+  Minimalism (01) is added as a documented supporting style for Bento (04)
+  and Editorial (11), in the index, both § 19 sections and
+  `STYLE-COMBINATIONS.md`.
+- Four example pages now carry one-line justifications for deliberate,
+  DNA-mandated "smells" (Liquid Glass pills, Neo-Brutalism stamp labels,
+  Maximalism stickers, Y2K chrome headline and its undercut "future of" line).
+
 ### Changed
 - README banner, styles overview, slop-vs-taste comparison and brand sign-off
   replaced with AI Evolution Polska's own artwork (`assets/*.webp`). Their HTML

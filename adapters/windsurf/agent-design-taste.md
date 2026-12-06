@@ -20,6 +20,7 @@ AUDIT → REMOVE SLOP → POLISH
 3. Every value resolves to a token.
 4. Verify at 1440 / 768 / 390. 390 is the primary mobile check.
 5. Audit with `agent-design-taste/ANTI-SLOP.md` before delivering.
+   `python3 agent-design-taste/scripts/slop_lint.py <page.html>` catches the mechanical part first.
 
 ## Precedence
 

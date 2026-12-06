@@ -26,6 +26,7 @@ UNDERSTAND → CHOOSE STYLE → TYPOGRAPHY → LAYOUT → TOKENS
   see `agent-design-taste/docs/PRECEDENCE.md`.
 - Verify at **1440 / 768 / 390**. 390 is the primary mobile check.
 - Audit with `ANTI-SLOP.md` before delivering. Zero 🔴 BLOCKERS.
+  `python3 agent-design-taste/scripts/slop_lint.py <page.html>` catches the mechanical part first.
 
 ### Never
 

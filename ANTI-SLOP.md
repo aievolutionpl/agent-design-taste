@@ -14,6 +14,14 @@ every time.
 Three or more STRONG hits means the interface was generated, not designed.
 Return to `SKILL.md` step 1.
 
+**Run the static linter first:** `python3 scripts/slop_lint.py page.html`. It
+checks the items a parser can see and prints this file's audit format. A
+STRONG or MINOR hit can be justified in the page itself —
+`<!-- slop-lint: justify "Gradient text" — chrome h1 is the DNA signature -->`
+— and is then listed under JUSTIFIED. A BLOCKER cannot. Statistics come back
+as VERIFY: the linter cannot know whether a number is real, so you must. A
+clean run is a floor, not a verdict — everything below still needs your eyes.
+
 ---
 
 ## 🔴 BLOCKERS
