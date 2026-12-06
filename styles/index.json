@@ -128,6 +128,13 @@
         "emotion:excitement": -2,
         "personality:playful": -2,
         "audience:child-family": -3
+      },
+      "palette": {
+        "bg": "#FFFFFF",
+        "surface": "#F7F7F5",
+        "text": "#111111",
+        "accent": "#2563EB",
+        "display": "Archivo"
       }
     },
     {
@@ -180,6 +187,13 @@
         "a11y:elevated": -2,
         "trust:critical": -3,
         "density:high": -3
+      },
+      "palette": {
+        "bg": "#F4F4FB",
+        "surface": "#FFFFFF",
+        "text": "#111111",
+        "accent": "#7C3AED",
+        "display": "Plus Jakarta Sans"
       }
     },
     {
@@ -229,6 +243,13 @@
         "density:high": -2,
         "complexity:dense-relational": -3,
         "trust:critical": -2
+      },
+      "palette": {
+        "bg": "#0B1120",
+        "surface": "#141C2F",
+        "text": "#FFFFFF",
+        "accent": "#0A74E0",
+        "display": "Figtree"
       }
     },
     {
@@ -283,6 +304,13 @@
         "device:mixed": 1,
         "personality:literary": -2,
         "session:dwell": -2
+      },
+      "palette": {
+        "bg": "#F4F4F2",
+        "surface": "#FFFFFF",
+        "text": "#111111",
+        "accent": "#0C857A",
+        "display": "Space Grotesk"
       }
     },
     {
@@ -334,6 +362,13 @@
         "trust:critical": -2,
         "audience:child-family": -3,
         "a11y:elevated": -2
+      },
+      "palette": {
+        "bg": "#FFFDF5",
+        "surface": "#FFFFFF",
+        "text": "#111111",
+        "accent": "#FF90E8",
+        "display": "Archivo Black"
       }
     },
     {
@@ -393,6 +428,13 @@
         "trust:critical": -3,
         "a11y:elevated": -3,
         "device:mobile-first": -2
+      },
+      "palette": {
+        "bg": "#F4F1EA",
+        "surface": "#FFFFFF",
+        "text": "#111111",
+        "accent": "#CCFF00",
+        "display": "Archivo Black"
       }
     },
     {
@@ -446,6 +488,13 @@
         "density:high": -3,
         "trust:critical": -3,
         "device:mobile-first": -2
+      },
+      "palette": {
+        "bg": "#ECF0F3",
+        "surface": "#ECF0F3",
+        "text": "#111827",
+        "accent": "#4F6AF0",
+        "display": "Manrope"
       }
     },
     {
@@ -500,6 +549,13 @@
         "density:high": -3,
         "audience:technical": -3,
         "trust:critical": -2
+      },
+      "palette": {
+        "bg": "#F5F1FA",
+        "surface": "#FFFFFF",
+        "text": "#2D2438",
+        "accent": "#FF8FA3",
+        "display": "Baloo 2"
       }
     },
     {
@@ -552,6 +608,13 @@
         "device:mobile-first": -2,
         "audience:child-family": -2,
         "conversion:convert-now": -1
+      },
+      "palette": {
+        "bg": "#E8E9EB",
+        "surface": "#E8E9EB",
+        "text": "#1F2328",
+        "accent": "#2F6FED",
+        "display": "Space Grotesk"
       }
     },
     {
@@ -611,6 +674,13 @@
         "personality:playful": -2,
         "emotion:excitement": -2,
         "audience:child-family": -2
+      },
+      "palette": {
+        "bg": "#FFFFFF",
+        "surface": "#F4F4F2",
+        "text": "#111111",
+        "accent": "#E2231A",
+        "display": "Inter Tight"
       }
     },
     {
@@ -666,6 +736,13 @@
         "complexity:dense-relational": -2,
         "conversion:convert-now": -2,
         "audience:technical": -1
+      },
+      "palette": {
+        "bg": "#FDFBF7",
+        "surface": "#F4EFE6",
+        "text": "#1A1815",
+        "accent": "#8C2F1B",
+        "display": "Fraunces"
       }
     },
     {
@@ -722,6 +799,13 @@
         "a11y:elevated": -3,
         "session:dwell": -3,
         "density:high": -2
+      },
+      "palette": {
+        "bg": "#FDF6EC",
+        "surface": "#FFFFFF",
+        "text": "#1A0B2E",
+        "accent": "#CF3A26",
+        "display": "Fraunces"
       }
     },
     {
@@ -777,6 +861,13 @@
         "trust:critical": -3,
         "audience:professional": -3,
         "a11y:elevated": -2
+      },
+      "palette": {
+        "bg": "#E8F1F8",
+        "surface": "#FFFFFF",
+        "text": "#1B2A3A",
+        "accent": "#3B5BDB",
+        "display": "Orbitron"
       }
     },
     {
@@ -831,6 +922,13 @@
         "device:mobile-first": -3,
         "density:high": -3,
         "a11y:elevated": -2
+      },
+      "palette": {
+        "bg": "#F4F4F0",
+        "surface": "#FFFFFF",
+        "text": "#101014",
+        "accent": "#4F46E5",
+        "display": "Space Grotesk"
       }
     },
     {
@@ -885,6 +983,13 @@
         "complexity:dense-relational": -3,
         "a11y:elevated": -3,
         "session:dwell": -2
+      },
+      "palette": {
+        "bg": "#FAF7F2",
+        "surface": "#FFFFFF",
+        "text": "#14120E",
+        "accent": "#C24A27",
+        "display": "Fraunces"
       }
     },
     {
@@ -951,6 +1056,13 @@
         "personality:warm": -2,
         "personality:playful": -2,
         "a11y:elevated": -1
+      },
+      "palette": {
+        "bg": "#F6F6F3",
+        "surface": "#ECECE7",
+        "text": "#0C0E0F",
+        "accent": "#0B6B33",
+        "display": "JetBrains Mono"
       }
     },
     {
@@ -1015,6 +1127,13 @@
         "audience:technical": -2,
         "density:high": -2,
         "emotion:excitement": -1
+      },
+      "palette": {
+        "bg": "#F6F1E7",
+        "surface": "#EDE5D4",
+        "text": "#2A271F",
+        "accent": "#A44A26",
+        "display": "Young Serif"
       }
     }
   ]

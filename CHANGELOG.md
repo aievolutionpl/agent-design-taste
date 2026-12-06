@@ -10,7 +10,28 @@ relying on.
 
 ## [Unreleased]
 
+### Changed — live gallery (`docs/index.html`)
+- **Palette spectrum** under the hero: all 17 styles as columns of their real
+  accent, surface and background colours, with "Aa" set in each style's own
+  display face. Each column jumps to its card (and clears filters that hide it).
+- **No more white flashes.** A preview shows a placeholder in its style's
+  colours and type until the example page has loaded, then cross-fades. Pages
+  load as they approach the viewport (IntersectionObserver), because native
+  lazy iframes fired `load` for `about:blank` and dropped the placeholder early.
+- Cards carry palette swatches, the display face and density; hover and focus
+  borders use the style's own accent. Mobile preview mode shows phone frames.
+- Controls rebuilt as one aligned bar: segmented view/density switches, a
+  search with icon, inline count and `/` hint, plus quick product-type filters
+  and an empty state with a reset.
+- Fixed: hero, grid and filters touched the screen edge below 1360 px — their
+  `padding` shorthand cancelled `.wrap`'s side padding. The palette strip
+  recomposes into two rows at 390 px. Pills are now reserved for things you can
+  press; labels and badges are square. `slop_lint.py` passes on the page.
+
 ### Added
+- `styles/index.json` entries carry a generated `palette` (bg, surface, text,
+  accent, display face), read from each style's `tokens.json` by
+  `gen_manifest.py`. The gallery falls back to brand colours without it.
 - `scripts/route.py` — the decision matrix, executable. Give it the brief as
   `key:value` signals; it applies the Part 2 vetoes, adds up the Part 3 cards
   from `styles/index.json`, ranks the survivors with a per-signal breakdown,
